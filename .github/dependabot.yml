@@ -1,22 +1,32 @@
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: gomod
-    directory: /kubernetes/l5-custom-controller
-    schedule:
-      interval: weekly
-  - package-ecosystem: gomod
-    directory: /kubernetes/l-max-admission-webhook
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /kubernetes/l5-custom-controller
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /kubernetes/l-max-admission-webhook
-    schedule:
-      interval: weekly
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: gomod
+  directory: /kubernetes/l5-custom-controller
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: gomod
+  directory: /kubernetes/l-max-admission-webhook
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /kubernetes/l5-custom-controller
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /kubernetes/l-max-admission-webhook
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
