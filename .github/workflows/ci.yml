@@ -19,8 +19,6 @@ on:
   push:
     branches: [master]
   pull_request:
-  schedule:
-    - cron: "17 3 * * 1"   # Mondays 03:17 UTC (10:17 in Asia/Saigon)
   workflow_dispatch:
 
 permissions:
